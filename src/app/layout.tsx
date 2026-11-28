@@ -1,5 +1,5 @@
 import "@/styles/globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Noto_Sans, Poppins } from "next/font/google";
 import { site, siteUrl } from "@/site";
 
@@ -39,6 +39,11 @@ export const metadata: Metadata = {
   verification: {
     google: "9L9yVl1B38S_ABkJE_s2iQbhCLNYOgPMi_C8kKrWFAg",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1e1f22",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({

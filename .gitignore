@@ -40,3 +40,6 @@ next-env.d.ts
 /docs/
 /.scratch/
 /GLOSSARY.md
+.env*
+.claude
+skills-lock.json
