@@ -66,6 +66,7 @@ export default function RegisterCommandsForm() {
           placeholder="Paste your REGISTER_COMMANDS_KEY…"
           aria-describedby="register-commands-status"
           aria-invalid={statusKind === "error" || undefined}
+          onChange={() => setResult(null)}
         />
         <button className="button button-secondary" disabled={isPending} type="submit">
           {isPending ? "Registering…" : "Register Commands"}
