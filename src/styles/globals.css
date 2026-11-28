@@ -1,4 +1,3 @@
-/* Dark palette modeled on Discord's dark theme. */
 html {
   color-scheme: dark;
   -webkit-tap-highlight-color: rgba(88, 101, 242, 0.25);
@@ -10,6 +9,7 @@ html {
   }
 }
 
+/* Dark palette modeled on Discord's dark theme. */
 :root {
   --bg-tertiary: #1e1f22;
   --bg-secondary: #2b2d31;
@@ -30,6 +30,10 @@ html {
   --radius-lg: 16px;
   --shadow-high: 0 8px 16px rgba(0, 0, 0, 0.24);
   --ease: 170ms ease;
+
+  --page-width: 1080px;
+  --gutter: 24px;
+  --section-gap: 112px;
 }
 
 *,
@@ -47,6 +51,11 @@ body {
   font-size: 16px;
   line-height: 1.375;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
 }
 
 a {
@@ -80,19 +89,55 @@ dd {
   color: var(--text-muted);
 }
 
-/* Layout */
+/* Page */
 
 .page {
   display: flex;
   flex-direction: column;
+  gap: var(--section-gap);
+  width: min(var(--page-width), 100%);
+  margin: 0 auto;
+  padding: 112px var(--gutter) 128px;
+}
+
+/* Hero: what it is on the left, what to do on the right */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
   align-items: center;
-  gap: 72px;
-  min-height: 100vh;
-  padding: 72px 16px 96px;
+  gap: 48px 72px;
+}
+
+.hero-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hero-intro svg {
+  width: 80px;
+  height: auto;
+  margin-bottom: 4px;
+}
+
+.hero-intro h1 {
+  color: var(--header-primary);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(36px, 5.2vw, 56px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.hero-intro p {
+  max-width: 34ch;
+  font-size: 18px;
+  line-height: 28px;
 }
 
 .card {
-  width: min(480px, 100%);
   background: var(--bg-primary);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-high);
@@ -103,41 +148,7 @@ dd {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 32px 24px 12px;
-}
-
-.card-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-
-.card-header svg {
-  width: 72px;
-  height: auto;
-  margin-bottom: 4px;
-}
-
-.card-header h1 {
-  color: var(--header-primary);
-  font-family: var(--font-display), sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 30px;
-}
-
-.card-header p {
-  max-width: 36ch;
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding: 28px;
 }
 
 .label {
@@ -180,6 +191,7 @@ dd {
   align-items: center;
   justify-content: center;
   min-height: 40px;
+  gap: 10px;
   padding: 2px 16px;
   border: none;
   border-radius: var(--radius-sm);
@@ -199,7 +211,7 @@ dd {
 
 .button-block {
   width: 100%;
-  min-height: 44px;
+  min-height: 56px;
   white-space: normal;
   text-align: center;
 }
@@ -236,16 +248,22 @@ dd {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding-top: 24px;
+  border-top: 1px solid #4e5058;
+}
+
+.register-form .label {
+  margin-bottom: 4px;
 }
 
 .input-row {
   display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
 .input {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   height: 40px;
   padding: 10px;
   border: none;
@@ -253,6 +271,7 @@ dd {
   background: var(--bg-tertiary);
   color: var(--text-normal);
   font: inherit;
+  caret-color: var(--brand);
 }
 
 .input::placeholder {
@@ -260,9 +279,12 @@ dd {
 }
 
 .status {
-  min-height: 20px;
   font-size: 14px;
   line-height: 20px;
+}
+
+.status:empty {
+  margin-top: -8px;
 }
 
 .status-success {
@@ -273,16 +295,23 @@ dd {
   color: var(--danger);
 }
 
-/* About sections */
+/* About sections: heading column beside a content column */
 
 .about {
   display: flex;
   flex-direction: column;
-  gap: 56px;
-  width: min(760px, 100%);
+  gap: var(--section-gap);
 }
 
 .about-section {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 24px 72px;
+  padding-top: 40px;
+  border-top: 1px solid var(--bg-primary);
+}
+
+.section-head {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -291,9 +320,10 @@ dd {
 .about h2 {
   color: var(--header-primary);
   font-family: var(--font-display), sans-serif;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 700;
-  line-height: 30px;
+  line-height: 34px;
+  letter-spacing: -0.01em;
 }
 
 .about h3 {
@@ -305,6 +335,7 @@ dd {
 
 .about p,
 .about dd {
+  max-width: 65ch;
   color: var(--text-normal);
   font-size: 15px;
   line-height: 24px;
@@ -328,23 +359,21 @@ dd {
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 40px 48px;
   list-style: none;
 }
 
 .feature {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 20px;
-  background: var(--bg-primary);
-  border-radius: var(--radius-lg);
+  gap: 8px;
 }
+
+/* Numbered steps joined by a rail */
 
 .steps {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   list-style: none;
   counter-reset: step;
 }
@@ -353,18 +382,20 @@ dd {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 16px 20px 16px 68px;
-  background: var(--bg-primary);
-  border-radius: var(--radius-lg);
+  gap: 6px;
+  padding: 4px 0 36px 56px;
   counter-increment: step;
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
 }
 
 .steps li::before {
   content: counter(step);
   position: absolute;
-  top: 16px;
-  left: 20px;
+  top: 0;
+  left: 0;
   display: grid;
   place-items: center;
   width: 32px;
@@ -374,10 +405,21 @@ dd {
   color: #fff;
   font-size: 14px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: 8px;
+  left: 15.5px;
+  width: 1px;
+  background: var(--bg-primary);
 }
 
 .code-block {
-  padding: 20px;
+  padding: 20px 24px;
   overflow-x: auto;
   background: var(--bg-secondary);
   border-radius: var(--radius-lg);
@@ -392,19 +434,23 @@ dd {
   overflow-wrap: normal;
 }
 
-.questions {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+/* Questions separated by hairlines */
 
 .questions > div {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 20px;
-  background: var(--bg-primary);
-  border-radius: var(--radius-lg);
+  padding: 24px 0;
+  border-bottom: 1px solid var(--bg-primary);
+}
+
+.questions > div:first-child {
+  padding-top: 0;
+}
+
+.questions > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .questions dt {
@@ -412,15 +458,60 @@ dd {
   font-weight: 600;
 }
 
-@media (max-width: 640px) {
-  .feature-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 900px) {
+  :root {
+    --section-gap: 80px;
+  }
+
+  .page {
+    padding-top: 64px;
+    padding-bottom: 96px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    gap: 40px;
+  }
+
+  .about-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 32px;
   }
 }
 
-@media (max-width: 420px) {
-  .input-row {
-    flex-direction: column;
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+    --section-gap: 64px;
+  }
+
+  .page {
+    padding-top: 48px;
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .code-block {
+    padding: 16px;
   }
 }
 

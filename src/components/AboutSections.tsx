@@ -89,12 +89,14 @@ export default function AboutSections() {
   return (
     <div className="about">
       <section className="about-section" aria-labelledby="features-title">
-        <h2 id="features-title">Build a Discord Bot with Next.js</h2>
-        <p className="lead">
-          This boilerplate turns a Next.js app into a Discord bot that answers slash commands
-          over HTTP. You write commands in TypeScript; it handles signature verification,
-          dispatch and command registration.
-        </p>
+        <div className="section-head">
+          <h2 id="features-title">Build a Discord Bot with Next.js</h2>
+          <p className="lead">
+            This boilerplate turns a Next.js app into a Discord bot that answers slash commands
+            over HTTP. You write commands in TypeScript; it handles signature verification,
+            dispatch and command registration.
+          </p>
+        </div>
         <ul className="feature-grid">
           {features.map((f) => (
             <li key={f.title} className="feature">
@@ -106,7 +108,9 @@ export default function AboutSections() {
       </section>
 
       <section className="about-section" aria-labelledby="steps-title">
-        <h2 id="steps-title">How It Works</h2>
+        <div className="section-head">
+          <h2 id="steps-title">How It Works</h2>
+        </div>
         <ol className="steps">
           {steps.map((s) => (
             <li key={s.title}>
@@ -118,18 +122,22 @@ export default function AboutSections() {
       </section>
 
       <section className="about-section" aria-labelledby="command-title">
-        <h2 id="command-title">Add a Slash Command</h2>
-        <p>
-          Create a file in <code translate="no">src/bot/commands/</code>, add it to the list in{" "}
-          <code translate="no">src/bot/commands/index.ts</code>, then register your commands again.
-        </p>
+        <div className="section-head">
+          <h2 id="command-title">Add a Slash Command</h2>
+          <p>
+            Create a file in <code translate="no">src/bot/commands/</code>, add it to the list in{" "}
+            <code translate="no">src/bot/commands/index.ts</code>, then register your commands again.
+          </p>
+        </div>
         <pre className="code-block" translate="no">
           <code>{exampleCommand}</code>
         </pre>
       </section>
 
       <section className="about-section" aria-labelledby="questions-title">
-        <h2 id="questions-title">Questions</h2>
+        <div className="section-head">
+          <h2 id="questions-title">Questions</h2>
+        </div>
         <dl className="questions">
           {questions.map(({ q, a }) => (
             <div key={q}>
