@@ -44,11 +44,11 @@ export default function Home() {
               target="_blank"
               rel="noreferrer noopener"
             >
-              Add to server
+              Add to Server
             </Link>
           ) : (
             <button className="button button-primary button-block" disabled>
-              Set NEXT_PUBLIC_APPLICATION_ID to add the bot
+              Set <code translate="no">NEXT_PUBLIC_APPLICATION_ID</code> to Add the Bot
             </button>
           )}
 
@@ -65,7 +65,7 @@ export default function Home() {
             rel="noreferrer noopener"
           >
             <GithubIcon />
-            mmvergara/nextjs-discord-bot-boilerplate
+            <span translate="no">mmvergara/nextjs-discord-bot-boilerplate</span>
           </Link>
         </footer>
       </section>

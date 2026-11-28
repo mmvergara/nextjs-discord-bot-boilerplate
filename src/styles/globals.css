@@ -1,4 +1,15 @@
 /* Dark palette modeled on Discord's dark theme. */
+html {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: rgba(88, 101, 242, 0.25);
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
 :root {
   --bg-tertiary: #1e1f22;
   --bg-secondary: #2b2d31;
@@ -41,6 +52,23 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a,
+button,
+input {
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+dd {
+  text-wrap: pretty;
 }
 
 :focus-visible {
@@ -134,6 +162,7 @@ a {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--header-secondary);
   font-size: 14px;
   font-weight: 500;
@@ -171,6 +200,14 @@ a {
 .button-block {
   width: 100%;
   min-height: 44px;
+  white-space: normal;
+  text-align: center;
+}
+
+.button code {
+  font-family: Consolas, Monaco, "Andale Mono", monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
 }
 
 .button-primary {
