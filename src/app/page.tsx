@@ -3,12 +3,29 @@ import { config } from "@/bot/config";
 import GithubIcon from "@/components/GithubIcon";
 import Logo from "@/components/Hero";
 import RegisterCommandsForm from "@/components/RegisterCommandsForm";
+import AboutSections from "@/components/AboutSections";
+import { site } from "@/site";
 
 export default function Home() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: site.name,
+    description: site.description,
+    codeRepository: site.repositoryUrl,
+    programmingLanguage: "TypeScript",
+    runtimePlatform: "Node.js",
+    license: "https://opensource.org/licenses/MIT",
+    author: { "@type": "Person", ...site.author },
+  };
   const inviteUrl = `https://discord.com/api/oauth2/authorize?client_id=${config.applicationId}&permissions=2147483648&scope=bot`;
 
   return (
     <main className="page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <section className="card" aria-labelledby="page-title">
         <div className="card-body">
           <header className="card-header">
@@ -37,7 +54,7 @@ export default function Home() {
         <footer className="card-footer">
           <Link
             className="footer-link"
-            href="https://github.com/mmvergara/nextjs-discord-bot-boilerplate"
+            href={site.repositoryUrl}
             target="_blank"
             rel="noreferrer noopener"
           >
@@ -46,6 +63,8 @@ export default function Home() {
           </Link>
         </footer>
       </section>
+
+      <AboutSections />
     </main>
   );
 }

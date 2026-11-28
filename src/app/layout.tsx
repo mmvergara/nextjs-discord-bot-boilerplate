@@ -1,37 +1,39 @@
 import "@/styles/globals.css";
 import type { Metadata } from "next";
 import { Noto_Sans, Poppins } from "next/font/google";
+import { site, siteUrl } from "@/site";
 
 const body = Noto_Sans({ subsets: ["latin"], variable: "--font-body" });
 const display = Poppins({ subsets: ["latin"], weight: ["700"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: "Nextjs Discord Bot Boilerplate | Build Discord Bots with Nextjs",
-  description: "Nextjs Discord bot | Create discord bots using nextjs",
+  metadataBase: siteUrl,
+  title: site.title,
+  description: site.description,
+  applicationName: site.name,
   keywords: [
-    "nextjs",
-    "discord",
-    "bot",
-    "boilerplate",
-    "react",
-    "typescript",
-    "discord bot development",
-    "nextjs discord bot",
-    "discord bot framework",
+    "next.js discord bot",
+    "discord bot boilerplate",
+    "serverless discord bot",
+    "discord slash commands",
+    "discord bot vercel",
+    "discord interactions endpoint",
+    "typescript discord bot",
   ],
-  authors: [
-    {
-      name: "Mark Matthew Vergara",
-      url: "https://github.com/mmvergara",
-    },
-  ],
-  creator: "Mark Matthew Vergara",
-  publisher: "https://github.com/mmvergara",
+  authors: [site.author],
+  creator: site.author.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Nextjs Discord Bot Boilerplate | Build Discord Bots with Nextjs",
-    description: "Nextjs Discord bot | Create discord bots using nextjs",
-    url: "https://github.com/mmvergara/nextjs-discord-bot-boilerplate",
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
   },
   icons: "/favicon.ico",
   verification: {
