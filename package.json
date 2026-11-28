@@ -8,8 +8,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "register": "tsx --conditions=react-server --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/register-commands.ts"
+    "lint": "eslint .",
+    "register": "tsx --conditions=react-server --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/register-commands.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@discordjs/builders": "^1.15.0",
