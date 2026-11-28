@@ -1,7 +1,7 @@
-import { CLIENT_APPLICATION_ID } from "@/config";
+import { config } from "@/bot/config";
 import Link from "next/link";
-import Logo from "../components/Hero";
-import RegisterCommandsForm from "../components/RegisterCommandsForm";
+import Logo from "@/components/Hero";
+import RegisterCommandsForm from "@/components/RegisterCommandsForm";
 
 export default function Home() {
   return (
@@ -14,7 +14,7 @@ export default function Home() {
         <RegisterCommandsForm />
         <Link
           id="invite-discord-bot-link"
-          href={`https://discord.com/api/oauth2/authorize?client_id=${CLIENT_APPLICATION_ID}&permissions=2147483648&scope=bot`}
+          href={`https://discord.com/api/oauth2/authorize?client_id=${config.applicationId}&permissions=2147483648&scope=bot`}
           target="_blank"
           rel="noreferrer noopener"
         >

@@ -1,32 +1,16 @@
-import { discordFetch } from "@/utils/discord-api";
-import { CLIENT_APPLICATION_ID } from "@/config";
-import getCommands from "@/utils/getCommands";
-import { NextResponse } from "next/server";
-import { isAuthorizedRegistration } from "@/utils/register-commands-key";
+import { isAuthorizedRegistration } from "@/bot/registration-key";
+import { registerCommands } from "@/bot/registration";
 
 export async function POST(req: Request) {
   if (!isAuthorizedRegistration(req)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    const allCommands = await getCommands();
-    const arrayOfSlashCommandsRegister = Object.values(allCommands);
-    const arrayOfSlashCommandsRegisterJSON = arrayOfSlashCommandsRegister.map(
-      (command) => command.register.toJSON()
-    );
-
-    const registerCommands = await discordFetch(
-      `/applications/${CLIENT_APPLICATION_ID}/commands`,
-      { method: "PUT", body: JSON.stringify(arrayOfSlashCommandsRegisterJSON) }
-    );
-
-    console.log("== COMMANDS REGISTERED ===");
-    console.log(registerCommands);
-    console.log("== COMMANDS REGISTERED ===");
-
-    return NextResponse.json({ error: null });
+    const registered = await registerCommands();
+    console.log(`Registered ${registered.length} commands:`, registered.map((c) => c.name));
+    return Response.json({ error: null, registered: registered.map((c) => c.name) });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "Error Occured" }, { status: 500 });
+    return Response.json({ error: "Registration failed" }, { status: 500 });
   }
 }
