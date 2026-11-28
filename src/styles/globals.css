@@ -10,7 +10,6 @@
 
   --text-normal: #dbdee1;
   --text-muted: #949ba4;
-  --text-link: #00a8fc;
   --header-primary: #f2f3f5;
   --header-secondary: #b5bac1;
   --positive: #23a55a;
@@ -123,8 +122,7 @@ a {
 .card-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: center;
   padding: 16px 24px;
   background: var(--bg-secondary);
 }
@@ -142,15 +140,6 @@ a {
 
 .footer-link:hover {
   color: var(--header-primary);
-}
-
-.link {
-  color: var(--text-link);
-}
-
-.link:hover {
-  color: var(--text-link);
-  text-decoration: underline;
 }
 
 /* Buttons */
@@ -248,11 +237,6 @@ a {
 @media (max-width: 420px) {
   .input-row {
     flex-direction: column;
-  }
-
-  .card-footer {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 

@@ -44,14 +44,6 @@ export default function Home() {
             <GithubIcon />
             mmvergara/nextjs-discord-bot-boilerplate
           </Link>
-          <Link
-            className="footer-link link"
-            href="https://mmv-docs.vercel.app/docs/nextjs-discord-bot-template/getting-started"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            Docs
-          </Link>
         </footer>
       </section>
     </main>
