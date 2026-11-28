@@ -1,8 +1,8 @@
+# Next.js Discord Bot Boilerplate
+
 <div align="center">
 
 <img src="./public/logo-new.svg" width="140" alt="Next.js Discord Bot Boilerplate logo" />
-
-# Next.js Discord Bot Boilerplate
 
 **Build a serverless Discord bot with Next.js and deploy it free on Vercel.**<br />
 Slash commands run in Next.js route handlers, so there is no gateway connection and no server to keep online.
