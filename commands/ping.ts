@@ -1,3 +1,4 @@
+import { InteractionResponseType } from "discord-api-types/v10";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { executeCommand } from "@/types";
 
@@ -8,7 +9,7 @@ export const register = new SlashCommandBuilder()
   
 export const execute: executeCommand = async (interaction) => {
   return {
-    type: 4,
+    type: InteractionResponseType.ChannelMessageWithSource,
     data: {
       content: `pong! ${interaction.member?.user.username}`,
     },

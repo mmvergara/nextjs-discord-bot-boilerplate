@@ -1,4 +1,8 @@
-import { APIInteractionResponse, InteractionType } from "discord-api-types/v10";
+import {
+  APIInteractionResponse,
+  InteractionResponseType,
+  InteractionType,
+} from "discord-api-types/v10";
 import { PUBLIC_KEY } from "@/config";
 import getCommands from "@/utils/getCommands";
 import { NextResponse } from "next/server";
@@ -16,7 +20,7 @@ export async function POST(req: Request) {
     // Check if the interaction type is a ping
     // PING message, respond with ACK (part of Discord's security and authorization protocol)
     if (interaction.type === InteractionType.Ping) {
-      return NextResponse.json({ type: 1 });
+      return NextResponse.json({ type: InteractionResponseType.Pong });
     }
 
     // get all commands

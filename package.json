@@ -11,21 +11,21 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "axios": "^1.6.7",
-    "discord-interactions": "^3.4.0",
-    "discord.js": "^14.14.1",
+    "@discordjs/builders": "^1.15.0",
+    "discord-api-types": "^0.38.60",
+    "discord-interactions": "^4.4.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "server-only": "^0.0.1",
-    "typescript": "^7.0.2"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.6"
+    "eslint-config-next": "^16.4.6",
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": ">=20.9"

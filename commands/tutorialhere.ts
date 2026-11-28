@@ -1,3 +1,4 @@
+import { InteractionResponseType } from "discord-api-types/v10";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { executeCommand } from "@/types";
 
@@ -21,7 +22,7 @@ export const execute: executeCommand = async (interaction) => {
   // you should return a APIInteractionResponse
   // https://discord-api-types.dev/api/discord-api-types-v10#APIApplicationCommandInteraction
   return {
-    type: 4,
+    type: InteractionResponseType.ChannelMessageWithSource,
     data: {
       content: `Hello World! ${interaction.member?.user.username}`,
     },

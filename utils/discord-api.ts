@@ -1,20 +1,25 @@
-import { RESTGetAPIApplicationCommandsResult } from "discord.js";
-import { BOT_TOKEN } from "../config";
-import axios, { AxiosResponse } from "axios";
+import { RESTGetAPIApplicationCommandsResult } from "discord-api-types/v10";
+import { BOT_TOKEN, CLIENT_APPLICATION_ID } from "../config";
 
-export const discord_api = axios.create({
-  baseURL: "https://discord.com/api/",
-  timeout: 3000,
-  headers: {
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE",
-    "Access-Control-Allow-Headers": "Authorization",
-    Authorization: `Bot ${BOT_TOKEN}`,
-  },
-});
+const DISCORD_API = "https://discord.com/api/v10";
 
-export const fetchBotCommands = async () => {
-  return (await discord_api.get(
-    `/applications/${process.env.NEXT_PUBLIC_APPLICATION_ID!}/commands`
-  )) as AxiosResponse<RESTGetAPIApplicationCommandsResult>;
-};
+export async function discordFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(DISCORD_API + path, {
+    ...init,
+    headers: {
+      Authorization: `Bot ${BOT_TOKEN}`,
+      "Content-Type": "application/json",
+      ...init.headers,
+    },
+    signal: AbortSignal.timeout(3000),
+  });
+  if (!res.ok) {
+    throw new Error(`Discord API ${res.status}: ${await res.text()}`);
+  }
+  return (await res.json()) as T;
+}
+
+export const fetchBotCommands = () =>
+  discordFetch<RESTGetAPIApplicationCommandsResult>(
+    `/applications/${CLIENT_APPLICATION_ID}/commands`
+  );

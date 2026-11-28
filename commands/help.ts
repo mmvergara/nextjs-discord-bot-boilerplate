@@ -1,3 +1,4 @@
+import { InteractionResponseType } from "discord-api-types/v10";
 import { SlashCommandBuilder } from "@discordjs/builders";
 import { fetchBotCommands } from "@/utils/discord-api";
 import type { executeCommand } from "@/types";
@@ -11,12 +12,12 @@ export const execute: executeCommand = async (interaction) => {
   const commandsList = await fetchBotCommands();
 
   // Format
-  const fields = commandsList.data.map((c) => {
+  const fields = commandsList.map((c) => {
     return { name: "/" + c.name, value: c.description + "\n \u200b" };
   });
 
   return {
-    type: 4,
+    type: InteractionResponseType.ChannelMessageWithSource,
     data: {
       embeds: [
         {

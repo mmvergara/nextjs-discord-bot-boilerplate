@@ -1,4 +1,5 @@
-import { discord_api } from "@/utils/discord-api";
+import { discordFetch } from "@/utils/discord-api";
+import { CLIENT_APPLICATION_ID } from "@/config";
 import getCommands from "@/utils/getCommands";
 import { NextResponse } from "next/server";
 import { isAuthorizedRegistration } from "@/utils/register-commands-key";
@@ -14,13 +15,13 @@ export async function POST(req: Request) {
       (command) => command.register.toJSON()
     );
 
-    const registerCommands = await discord_api.put(
-      `/applications/${process.env.NEXT_PUBLIC_APPLICATION_ID!}/commands`,
-      arrayOfSlashCommandsRegisterJSON
+    const registerCommands = await discordFetch(
+      `/applications/${CLIENT_APPLICATION_ID}/commands`,
+      { method: "PUT", body: JSON.stringify(arrayOfSlashCommandsRegisterJSON) }
     );
 
     console.log("== COMMANDS REGISTERED ===");
-    console.log(registerCommands.data);
+    console.log(registerCommands);
     console.log("== COMMANDS REGISTERED ===");
 
     return NextResponse.json({ error: null });
