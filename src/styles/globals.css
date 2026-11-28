@@ -2,9 +2,7 @@
 :root {
   --bg-tertiary: #1e1f22;
   --bg-secondary: #2b2d31;
-  --bg-secondary-alt: #232428;
   --bg-primary: #313338;
-  --hover: rgba(79, 84, 92, 0.16);
 
   --brand: #5865f2;
   --brand-hover: #4752c4;
@@ -203,41 +201,6 @@ a {
 
 .button-secondary:not(:disabled):hover {
   background: #6d6f78;
-}
-
-/* Commands embed */
-
-.embed {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px;
-  list-style: none;
-  background: var(--bg-secondary);
-  border-left: 4px solid var(--brand);
-  border-radius: var(--radius-md);
-}
-
-.embed li {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 6px 8px;
-  border-radius: var(--radius-md);
-  font-size: 14px;
-  transition: background-color var(--ease);
-}
-
-.embed li:hover {
-  background: var(--hover);
-}
-
-.command-name {
-  flex-shrink: 0;
-  color: var(--header-primary);
-  font-family: Consolas, Monaco, "Andale Mono", monospace;
-  font-size: 14px;
-  font-weight: 600;
 }
 
 /* Register form */

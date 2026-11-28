@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { config } from "@/bot/config";
-import { commands } from "@/bot/commands";
 import GithubIcon from "@/components/GithubIcon";
 import Logo from "@/components/Hero";
 import RegisterCommandsForm from "@/components/RegisterCommandsForm";
@@ -29,18 +28,6 @@ export default function Home() {
           >
             Add to server
           </Link>
-
-          <div className="section">
-            <h2 className="label">Commands</h2>
-            <ul className="embed">
-              {commands.map((c) => (
-                <li key={c.data.name}>
-                  <code className="command-name">/{c.data.name}</code>
-                  <span className="muted">{c.data.description}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
 
           <div className="section">
             <RegisterCommandsForm />
