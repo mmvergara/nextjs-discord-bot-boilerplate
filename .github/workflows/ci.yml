@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Placeholder values so the build can prerender the home page; nothing contacts Discord.
+      NEXT_PUBLIC_APPLICATION_ID: "000000000000000000"
+      PUBLIC_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
+      BOT_TOKEN: ci-placeholder
+      REGISTER_COMMANDS_KEY: ci-placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
