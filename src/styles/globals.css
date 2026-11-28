@@ -1,116 +1,247 @@
-* {
+/* Dark palette modeled on Discord's dark theme. */
+:root {
+  --bg-tertiary: #1e1f22;
+  --bg-secondary: #2b2d31;
+  --bg-primary: #313338;
+
+  --brand: #5865f2;
+  --brand-hover: #4752c4;
+  --brand-active: #3c45a5;
+
+  --text-normal: #dbdee1;
+  --text-muted: #949ba4;
+  --header-primary: #f2f3f5;
+  --header-secondary: #b5bac1;
+  --positive: #23a55a;
+  --danger: #f23f43;
+
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --shadow-high: 0 8px 16px rgba(0, 0, 0, 0.24);
+  --ease: 170ms ease;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
 body {
-  background-color: hsl(262, 66%, 33%);
-  color: white;
-}
-
-main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6rem;
-  min-height: 100vh;
+  background: var(--bg-tertiary);
+  color: var(--text-normal);
+  font-family: var(--font-body), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.375;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
+  color: inherit;
   text-decoration: none;
 }
 
-#header-text {
-  display: flex;
-  gap: 0.5em;
-  align-items: center;
-  padding: 0.5em 1em;
-  font-weight: bold;
-  background: none;
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
 
-#main-container {
+.muted {
+  color: var(--text-muted);
+}
+
+/* Layout */
+
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 48px 16px;
+}
+
+.card {
+  width: min(480px, 100%);
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-high);
+  overflow: hidden;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 24px 12px;
+}
+
+.card-header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #18181b;
-  padding: 2em 4em;
-  border-radius: 2px;
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.2);
-}
-
-#github-repo-link {
-  display: flex;
-  gap: 0.5em;
-  align-items: center;
-  padding: 0.5em 1em;
-  font-weight: bold;
-  background: none;
-  cursor: pointer;
-  color: white;
-  background-color: #29292e;
-  border-radius: 0.125em;
-}
-
-#github-repo-link:hover {
-  background-color: #333;
-}
-
-#form-container {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 1em;
-}
-
-#register-command-input {
-  padding: 1em;
-  outline: none;
-  background-color: #333;
-  outline: none;
-  border: none;
-  color: white;
-  border-radius: 0.125em;
-}
-
-#register-command-btn {
-  padding: 1em;
-  font-weight: bold;
-  background: none;
-  cursor: pointer;
-  color: white;
-  background-color: #5b64f1;
-  outline: none;
-  border: none;
-  border-radius: 0.125em;
-  margin-bottom: 20px;
-}
-
-#register-commands-btn:hover {
-  background-color: #6871ed;
-}
-
-#invite-discord-bot-link {
-  padding: 1.5em;
-  font-weight: bold;
-  background: none;
-  cursor: pointer;
-  color: white;
-  width: 226px;
+  gap: 8px;
   text-align: center;
-  border-radius: 0.125em;
-  background: linear-gradient(90deg, #5a64f1, #df47d2);
-  text-decoration: none;
 }
 
-#invite-discord-bot-link:hover {
-  background: linear-gradient(90deg, #6871ed, #ea5cde);
+.card-header svg {
+  width: 72px;
+  height: auto;
+  margin-bottom: 4px;
 }
 
-#divider {
-  width: 70%;
-  height: 1px;
-  background-color: #333;
-  margin: 1em 0;
+.card-header h1 {
+  color: var(--header-primary);
+  font-family: var(--font-display), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.card-header p {
+  max-width: 36ch;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  color: var(--header-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  background: var(--bg-secondary);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--header-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color var(--ease);
+}
+
+.footer-link:hover {
+  color: var(--header-primary);
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 2px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-block {
+  width: 100%;
+  min-height: 44px;
+}
+
+.button-primary {
+  background: var(--brand);
+}
+
+.button-primary:hover {
+  background: var(--brand-hover);
+}
+
+.button-primary:active {
+  background: var(--brand-active);
+}
+
+.button-secondary {
+  background: #4e5058;
+}
+
+.button-secondary:not(:disabled):hover {
+  background: #6d6f78;
+}
+
+/* Register form */
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  color: var(--text-normal);
+  font: inherit;
+}
+
+.input::placeholder {
+  color: #87898c;
+}
+
+.status {
+  min-height: 20px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.status-success {
+  color: var(--positive);
+}
+
+.status-error {
+  color: var(--danger);
+}
+
+@media (max-width: 420px) {
+  .input-row {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

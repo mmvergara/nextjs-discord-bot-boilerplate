@@ -1,30 +1,16 @@
-import { REGISTER_COMMANDS_KEY } from "@/config";
-import { discord_api } from "@/utils/discord-api";
-import getCommands from "@/utils/getCommands";
-import { NextResponse } from "next/server";
+import { isAuthorizedRegistration } from "@/bot/registration-key";
+import { registerCommands } from "@/bot/registration";
 
 export async function POST(req: Request) {
   try {
-    if (!req.url.endsWith(REGISTER_COMMANDS_KEY))
-      throw new Error("Register commands key was invalid!");
-    const allCommands = await getCommands();
-    const arrayOfSlashCommandsRegister = Object.values(allCommands);
-    const arrayOfSlashCommandsRegisterJSON = arrayOfSlashCommandsRegister.map(
-      (command) => command.register.toJSON()
-    );
-
-    const registerCommands = await discord_api.put(
-      `/applications/${process.env.NEXT_PUBLIC_APPLICATION_ID!}/commands`,
-      arrayOfSlashCommandsRegisterJSON
-    );
-
-    console.log("== COMMANDS REGISTERED ===");
-    console.log(registerCommands.data);
-    console.log("== COMMANDS REGISTERED ===");
-
-    return NextResponse.json({ error: null });
+    if (!isAuthorizedRegistration(req)) {
+      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    const registered = await registerCommands();
+    console.log(`Registered ${registered.length} commands:`, registered.map((c) => c.name));
+    return Response.json({ error: null, registered: registered.map((c) => c.name) });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "Error Occured" }, { status: 500 });
+    return Response.json({ error: "Registration failed" }, { status: 500 });
   }
 }
