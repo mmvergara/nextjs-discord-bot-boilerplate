@@ -82,7 +82,7 @@ After deploying you will have your url
 Discord only shows commands after you register them. Do this again whenever you add, rename or remove a command. Either:
 
 - open your deployment website, then fill and submit the `REGISTER_COMMANDS_KEY` you set earlier, or
-- run `npm run register` locally (uses `.env.local`). Set `DEV_GUILD_ID` to register to a single server, where changes appear instantly; global registration can take a while to show up everywhere.
+- run `npm run register` locally (reads `.env` and `.env.local` like Next.js does). Set `DEV_GUILD_ID` to register to a single server, where changes appear instantly; global registration can take a while to show up everywhere.
 
 _Alternative way of registering command in
 [Discord Documentation](https://discord.com/developers/docs/interactions/application-commands#endpoints)_

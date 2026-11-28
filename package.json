@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "register": "tsx --conditions=react-server --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/register-commands.ts",
+    "register": "tsx --conditions=react-server scripts/register-commands.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -23,6 +23,7 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@next/env": "^16.4.6",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

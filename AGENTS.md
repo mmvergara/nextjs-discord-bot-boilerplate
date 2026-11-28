@@ -36,4 +36,4 @@ An HTTP-only Discord bot. Discord delivers every Interaction to one route handle
 
 ## Checks
 
-`npm run lint`, `npm run typecheck`, `npm test`, `npm run build` (the build needs the four env vars set, placeholders are fine).
+`npm run lint`, `npm run typecheck`, `npm test`, `npm run build` (the build prerenders the home page, so `NEXT_PUBLIC_APPLICATION_ID` must be set; a placeholder is fine).

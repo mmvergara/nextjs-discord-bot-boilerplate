@@ -1,4 +1,8 @@
+import { loadEnvConfig } from "@next/env";
 import { registerCommands } from "@/bot/registration";
+
+// Load .env, .env.local, etc. with the same precedence Next.js uses.
+loadEnvConfig(process.cwd());
 
 const guildId = process.env.DEV_GUILD_ID || undefined;
 

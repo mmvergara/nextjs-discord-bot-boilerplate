@@ -20,7 +20,7 @@ export default defineCommand({
   execute: async (interaction) => ({
     type: InteractionResponseType.ChannelMessageWithSource,
     data: {
-      content: `Hello World! ${interaction.member?.user.username ?? ""}`.trim(),
+      content: `Hello World! ${(interaction.member?.user ?? interaction.user)?.username ?? ""}`.trim(),
     },
   }),
 });

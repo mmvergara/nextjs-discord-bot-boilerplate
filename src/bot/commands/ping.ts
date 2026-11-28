@@ -9,6 +9,6 @@ export default defineCommand({
 
   execute: (interaction) => ({
     type: InteractionResponseType.ChannelMessageWithSource,
-    data: { content: `pong! ${interaction.member?.user.username ?? ""}`.trim() },
+    data: { content: `pong! ${(interaction.member?.user ?? interaction.user)?.username ?? ""}`.trim() },
   }),
 });
