@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { isAuthorizedRegistration } from "./registration-key";
 
 const request = (authorization?: string) =>
@@ -9,7 +9,7 @@ const request = (authorization?: string) =>
 
 describe("isAuthorizedRegistration", () => {
   beforeEach(() => {
-    process.env.REGISTER_COMMANDS_KEY = "correct-key";
+    vi.stubEnv("REGISTER_COMMANDS_KEY", "correct-key");
   });
 
   it("accepts the Register Commands Key as a bearer token", () => {

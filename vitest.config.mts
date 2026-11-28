@@ -9,5 +9,5 @@ export default defineConfig({
       "server-only": fileURLToPath(new URL("./test/empty.ts", import.meta.url)),
     },
   },
-  test: { environment: "node" },
+  test: { environment: "node", unstubEnvs: true },
 });
