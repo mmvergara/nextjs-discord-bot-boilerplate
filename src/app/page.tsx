@@ -1,33 +1,9 @@
-"use client";
 import { CLIENT_APPLICATION_ID } from "@/config";
-import axios from "axios";
 import Link from "next/link";
-import { FormEvent, useState } from "react";
 import Logo from "../components/Hero";
+import RegisterCommandsForm from "../components/RegisterCommandsForm";
 
 export default function Home() {
-  const [registerCommandsKey, setRegisterCommandsKey] = useState<string>("");
-  const [status, setStatus] = useState<string>("");
-
-  const handleRegisterCommand = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const requestLink =
-      "/api/discord-bot/register-commands?REGISTER_COMMANDS_KEY=" +
-      registerCommandsKey;
-
-    try {
-      setStatus("Loading...");
-      if (registerCommandsKey.length > 0) {
-        await axios.post(requestLink);
-      }
-      setStatus("Commands registered!");
-    } catch (error: any) {
-      console.log(error.message);
-      setStatus("Something went wrong. Check the console for errors");
-    }
-  };
-
   return (
     <main>
       <section id="main-container">
@@ -35,23 +11,7 @@ export default function Home() {
           <Logo />
           Nextjs Discord Bot Boilerplate
         </h1>
-        <p>{status}</p>
-        <form id="form-container" onSubmit={handleRegisterCommand}>
-          <input
-            id="register-command-input"
-            type="text"
-            placeholder="Register Commands Key"
-            value={registerCommandsKey}
-            onChange={(e) => setRegisterCommandsKey(e.target.value)}
-          />
-          <button
-            id="register-command-btn"
-            disabled={registerCommandsKey.length < 1}
-            type="submit"
-          >
-            Register Commands
-          </button>
-        </form>
+        <RegisterCommandsForm />
         <Link
           id="invite-discord-bot-link"
           href={`https://discord.com/api/oauth2/authorize?client_id=${CLIENT_APPLICATION_ID}&permissions=2147483648&scope=bot`}

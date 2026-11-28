@@ -1,12 +1,13 @@
-import { REGISTER_COMMANDS_KEY } from "@/config";
 import { discord_api } from "@/utils/discord-api";
 import getCommands from "@/utils/getCommands";
 import { NextResponse } from "next/server";
+import { isAuthorizedRegistration } from "@/utils/register-commands-key";
 
 export async function POST(req: Request) {
+  if (!isAuthorizedRegistration(req)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
-    if (!req.url.endsWith(REGISTER_COMMANDS_KEY))
-      throw new Error("Register commands key was invalid!");
     const allCommands = await getCommands();
     const arrayOfSlashCommandsRegister = Object.values(allCommands);
     const arrayOfSlashCommandsRegisterJSON = arrayOfSlashCommandsRegister.map(
