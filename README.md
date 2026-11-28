@@ -17,8 +17,11 @@ I have done all of the abstraction for you, so you can focus on building your bo
 
 ### 1. Installation
 
+Requires Node.js 20.9 or later.
+
 - Clone Repository
-- Fill out environment variables
+- Run `npm install`
+- Copy `.env.example` to `.env.local` and fill out the environment variables
   - you can get these on your [**Discord > Developer > Application**](https://discord.com/developers/applications)
 
 ```env
@@ -29,16 +32,39 @@ BOT_TOKEN=
 
 # Custom secret key to register your commands
 REGISTER_COMMANDS_KEY=
+
+# Optional: register commands to one server only (instant updates while developing)
+DEV_GUILD_ID=
 ```
 
 ### 2. Adding your own Slash Commands
 
-- Just go to `./commands/tutorialhere.ts` after cloning and you will see the template for creating a command
-  - [In-Depth - Documentation](https://mmv-docs.vercel.app/docs/nextjs-discord-bot-boilerplate/adding-slash-commands)
+1. Copy `src/bot/commands/example.ts` to a new file in the same folder and change its name, description and reply.
+2. Add it to the list in `src/bot/commands/index.ts`.
+3. Register your commands (step 5).
+
+```ts
+import { SlashCommandBuilder } from "@discordjs/builders";
+import { InteractionResponseType } from "discord-api-types/v10";
+import { defineCommand } from "@/bot/define-command";
+
+export default defineCommand({
+  data: new SlashCommandBuilder().setName("ping").setDescription("pong's you back!"),
+  execute: () => ({
+    type: InteractionResponseType.ChannelMessageWithSource,
+    data: { content: "pong!" },
+  }),
+});
+```
+
+> Discord expects a reply within **3 seconds**, so keep `execute` fast.
+
+- [In-Depth - Documentation](https://mmv-docs.vercel.app/docs/nextjs-discord-bot-boilerplate/adding-slash-commands)
 
 ### 3. Deploy
 
-- Since this is a nextjs project, you can deploy it to vercel for free
+- Since this is a nextjs project, you can deploy it to [Vercel](https://vercel.com) for free. Add the environment variables in the project settings.
+- AWS Amplify also works: `amplify.yml` is included.
 
 ### 4. Add Interaction Endpoint
 
@@ -53,7 +79,10 @@ After deploying you will have your url
 
 ### 5. Register Commands
 
-Open your deployment website, fill and submit the `REGISTER_COMMANDS_KEY` you set earlier in the environment variables to register your commands.
+Discord only shows commands after you register them. Do this again whenever you add, rename or remove a command. Either:
+
+- open your deployment website, then fill and submit the `REGISTER_COMMANDS_KEY` you set earlier, or
+- run `npm run register` locally (uses `.env.local`). Set `DEV_GUILD_ID` to register to a single server, where changes appear instantly; global registration can take a while to show up everywhere.
 
 _Alternative way of registering command in
 [Discord Documentation](https://discord.com/developers/docs/interactions/application-commands#endpoints)_
@@ -62,3 +91,14 @@ _Alternative way of registering command in
 
 - Open your deployment website and click "Invite Discord Bot" then your done!
   - the link has the necessary required permissions to run the bot
+
+# Development
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run register` | Register commands with Discord |
+| `npm run lint` | Lint with ESLint |
+| `npm run typecheck` | Type-check with TypeScript |
+| `npm test` | Run the tests with Vitest |
+| `npm run build` | Production build |
