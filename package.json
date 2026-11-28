@@ -11,18 +11,22 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@types/node": "^20.11.13",
-    "@types/react": "^18.2.48",
-    "@types/react-dom": "^18.2.18",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "axios": "^1.6.7",
     "discord-interactions": "^3.4.0",
     "discord.js": "^14.14.1",
-    "next": "^14.1.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "typescript": "^5.3.3"
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2"
   },
   "devDependencies": {
-    "eslint-config-next": "^14.1.0"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }
