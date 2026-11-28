@@ -1,6 +1,6 @@
 # NextJS Discord Bot
 
-[**`🤖 Invite this Bot to your server`**](https://mmv-nextjs-discord-bot-boilerplate.vercel.app/) <br/>
+[**`🤖 Invite this Bot to your server`**](https://nextjs-discord-bot-boilerplate.vercel.app/) <br/>
 [**`📚 Documentation`**](https://mmv-docs.vercel.app/docs/nextjs-discord-bot-template/getting-started)
 
 <p align="center"><img src="/public/logo-new.svg" width="300"></p>
@@ -75,7 +75,7 @@ After deploying you will have your url
   ![Add Intercation Endpoint URL](https://github.com/mmvergara/nextjs-discord-bot-boilerplate/assets/104471209/8e83108c-058c-41a6-afd6-924d18baef2f)
 
 - Example
-  > https://mmv-nextjs-discord-bot-boilerplate.vercel.app/api/discord-bot/interactions
+  > https://nextjs-discord-bot-boilerplate.vercel.app/api/discord-bot/interactions
 
 ### 5. Register Commands
 
