@@ -1,8 +1,9 @@
 import "@/styles/globals.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Noto_Sans, Poppins } from "next/font/google";
 
-const inter = Inter({ subsets: ["latin"] });
+const body = Noto_Sans({ subsets: ["latin"], variable: "--font-body" });
+const display = Poppins({ subsets: ["latin"], weight: ["700"], variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: "Nextjs Discord Bot Boilerplate | Build Discord Bots with Nextjs",
@@ -45,7 +46,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className}`}>{children}</body>
+      <body className={`${body.variable} ${display.variable}`}>{children}</body>
     </html>
   );
 }
