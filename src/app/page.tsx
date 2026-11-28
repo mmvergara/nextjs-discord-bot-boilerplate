@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { config } from "@/bot/config";
 import GithubIcon from "@/components/GithubIcon";
 import Logo from "@/components/Hero";
 import RegisterCommandsForm from "@/components/RegisterCommandsForm";
@@ -18,7 +17,8 @@ export default function Home() {
     license: "https://opensource.org/licenses/MIT",
     author: { "@type": "Person", ...site.author },
   };
-  const inviteUrl = `https://discord.com/api/oauth2/authorize?client_id=${config.applicationId}&permissions=2147483648&scope=bot`;
+  const applicationId = process.env.NEXT_PUBLIC_APPLICATION_ID;
+  const inviteUrl = `https://discord.com/api/oauth2/authorize?client_id=${applicationId}&permissions=2147483648&scope=bot`;
 
   return (
     <main className="page">
@@ -37,14 +37,20 @@ export default function Home() {
             </p>
           </header>
 
-          <Link
-            className="button button-primary button-block"
-            href={inviteUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            Add to server
-          </Link>
+          {applicationId ? (
+            <Link
+              className="button button-primary button-block"
+              href={inviteUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Add to server
+            </Link>
+          ) : (
+            <button className="button button-primary button-block" disabled>
+              Set NEXT_PUBLIC_APPLICATION_ID to add the bot
+            </button>
+          )}
 
           <div className="section">
             <RegisterCommandsForm />
