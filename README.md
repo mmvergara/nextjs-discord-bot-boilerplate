@@ -171,7 +171,6 @@ scripts/register-commands.ts            # npm run register
 ## Deployment
 
 - **Vercel** (recommended): free tier, zero config. Use the button above or import the repository.
-- **AWS Amplify**: `amplify.yml` is included.
 - **Anywhere else** that runs Next.js 16 route handlers on Node.js 20.9+.
 
 ## FAQ
